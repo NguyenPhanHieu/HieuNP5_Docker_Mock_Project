@@ -1,0 +1,6 @@
+src/check_python
+src/*.o
+*.ipk
+.config
+ipk_build/
+build/
