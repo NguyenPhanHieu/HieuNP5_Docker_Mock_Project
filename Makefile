@@ -19,13 +19,9 @@ SDK       := /opt/openwrt-sdk
 PKG       := check_python
 ARCH      := aarch64_cortex-a72
 
-.PHONY: build-image all run package clean
+.PHONY: all build-image run package clean
 
-# ---- Build Docker image ----
-build-image:
-	docker build -t $(IMAGE) .
-
-# ---- Compile binary x86 bên trong container (để test) ----
+# all là target đầu tiên → là mặc định khi gõ 'make'
 all:
 	docker run --rm \
 		-v $(PWD):$(WORKSPACE) \
@@ -33,7 +29,9 @@ all:
 		$(IMAGE) \
 		make
 
-# ---- Chạy app trong container ----
+build-image:
+	docker build -t $(IMAGE) .
+
 run:
 	docker run --rm \
 		-v $(PWD):$(WORKSPACE) \
@@ -41,24 +39,24 @@ run:
 		$(IMAGE) \
 		./$(PKG)
 
-# ---- Cross-compile + đóng gói .ipk cho Raspberry Pi 4B ----
 package:
 	docker run --rm \
 		-v $(PWD):$(WORKSPACE) \
 		$(IMAGE) /bin/bash -c "\
-			mkdir -p $(SDK)/package/$(PKG) && \
-			cp -r $(WORKSPACE)/src    $(SDK)/package/$(PKG)/src && \
-			cp    $(WORKSPACE)/openwrt/Makefile \
-			      $(SDK)/package/$(PKG)/Makefile && \
+			mkdir -p $(SDK)/package/$(PKG)/src && \
+			cp $(WORKSPACE)/src/check_python.c $(SDK)/package/$(PKG)/src/ && \
+			cp $(WORKSPACE)/src/Makefile $(SDK)/package/$(PKG)/src/Makefile && \
+			cp $(WORKSPACE)/openwrt/Makefile $(SDK)/package/$(PKG)/Makefile && \
 			cd $(SDK) && \
 			make defconfig && \
 			make package/$(PKG)/compile V=s && \
 			cp bin/packages/$(ARCH)/base/$(PKG)*.ipk $(WORKSPACE)/"
 
-# ---- Dọn dẹp ----
 clean:
 	docker run --rm \
 		-v $(PWD):$(WORKSPACE) \
 		-w $(WORKSPACE)/src \
 		$(IMAGE) make clean
 	rm -f *.ipk
+
+

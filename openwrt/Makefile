@@ -21,7 +21,7 @@ define Package/check_python
   SECTION  := utils
   CATEGORY := Utilities
   TITLE    := Detect installed Python 3.9 version
-  DEPENDS  := +python3-light
+  DEPENDS  := +libc
 endef
 
 define Package/check_python/description
@@ -33,7 +33,8 @@ endef
 # --- Chuẩn bị source: copy vào thư mục build tạm của SDK ---
 define Build/Prepare
 	mkdir -p $(PKG_BUILD_DIR)
-	$(CP) $(CURDIR)/src/* $(PKG_BUILD_DIR)/
+	$(CP) $(CURDIR)/src/check_python.c $(PKG_BUILD_DIR)/
+	$(CP) $(CURDIR)/src/Makefile $(PKG_BUILD_DIR)/
 endef
 
 # --- Cross-compile: SDK truyền CC/CFLAGS/LDFLAGS của target ARM ---

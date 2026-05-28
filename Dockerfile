@@ -23,6 +23,7 @@ RUN apt-get update && apt-get install -y \
     python3.9 \
     python3.9-dev \
     python3.9-distutils \
+    python3-distutils \
     build-essential \
     gcc \
     g++ \

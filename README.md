@@ -211,7 +211,7 @@ git tag -l
 git branch -a
 ```
 
-📸 _Chèn ảnh terminal tại đây_
+![Step 3](Photo/Screenshot-3.png)
 
 ---
 
@@ -237,7 +237,7 @@ Kiểm tra image vừa tạo:
 docker images | grep hieunp5-openwrt
 ```
 
-📸 _Chèn ảnh terminal tại đây_
+![Step 4](Photo/Screenshot-4.png)
 
 ---
 
@@ -255,7 +255,7 @@ gcc -Wall -Wextra -O2 -c -o check_python.o check_python.c
 gcc  -o check_python check_python.o
 ```
 
-📸 _Chèn ảnh terminal tại đây_
+![Step 5](Photo/Screenshot-5.png)
 
 ---
 
@@ -271,7 +271,7 @@ Detected Python Version: Python 3.9.x
 Log saved  : /tmp/python_ver.log
 ```
 
-📸 _Chèn ảnh terminal tại đây — đây là output quan trọng nhất_
+![Step 6](Photo/Screenshot-6.png)
 
 ---
 
@@ -300,7 +300,7 @@ cat /tmp/python_ver.log
 exit
 ```
 
-📸 _Chèn ảnh terminal tại đây (cat /tmp/python_ver.log)_
+![Step 7](Photo/Screenshot-7.png)
 
 ---
 
@@ -322,7 +322,7 @@ ls -lh *.ipk
 # check_python_1.0-1_aarch64_cortex-a72.ipk
 ```
 
-📸 _Chèn ảnh terminal tại đây_
+![Step 8](Photo/Screenshot-8.png)
 
 ---
 
@@ -337,8 +337,6 @@ git push -u origin main
 git push -u origin feature/python-version-check
 git push --tags
 ```
-
-📸 _Chèn ảnh terminal tại đây_
 
 ---
 
@@ -555,3 +553,6 @@ git push origin feature/python-version-check
 | Target | Raspberry Pi 4B (`aarch64_cortex-a72`) |
 | Cross-compiler | `aarch64-openwrt-linux-musl-gcc 12.3.0` |
 | Python | 3.9.x (PPA deadsnakes) |
+
+
+## Link GitHub : https://github.com/NguyenPhanHieu/HieuNP5_Docker_Mock_Project.git
